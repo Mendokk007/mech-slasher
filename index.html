@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MECH SLASHER // GALAXY INTERCEPTOR v5.0</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <span>MECH SLASHER // FR-0032</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-nav="upgrade">HANGAR</button>
+        <button class="nav-btn" data-nav="gacha">FABRICATE</button>
+        <button class="nav-btn" data-nav="collection">ARMORY</button>
+        <button class="nav-btn" data-nav="battle">SORTIE</button>
+        <button class="nav-btn" data-nav="settings">SYSTEM</button>
+      </nav>
+      <div class="currency-group">
+        <div class="currency-pill">CREDITS <b id="coinDisplay">400</b></div>
+        <div class="currency-pill">ALLOY <b id="matDisplay">20</b></div>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <!-- 1. HANGAR -->
+      <section id="screen-upgrade" class="screen active">
+        <div class="hangar-grid" id="hangarLayout"></div>
+      </section>
+
+      <!-- 2. GACHA -->
+      <section id="screen-gacha" class="screen">
+        <div class="tactical-box gacha-panel">
+          <div class="box-header">FRAME FABRICATOR</div>
+          <div class="box-sub">SYNTHESIZE HIGH-MOBILITY INTERCEPTOR CHASSIS</div>
+          <div class="orb-ring" id="gachaOrb"></div>
+          <button class="btn primary" id="pullBtn">FABRICATE FRAME (100 CREDITS)</button>
+          <div id="gachaShortfall" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--danger);margin-top:6px;"></div>
+          <div class="pull-result" id="pullResult">
+            <div class="note">RATES: COMMON 60% · RARE 30% · LEGENDARY 10%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ARMORY -->
+      <section id="screen-collection" class="screen">
+        <div class="tactical-box" style="height: 100%; display: flex; flex-direction: column;">
+          <div class="box-header">REGISTERED INTERCEPTORS <span id="collectionCount" style="color:var(--dim)"></span></div>
+          <div class="box-sub">SELECT AN UNLOCKED CHASSIS FOR DEPLOYMENT</div>
+          <div class="collection-grid" id="collectionGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. BATTLE (Full-Viewport Immersion + Pointer Lock + Pause Menu) -->
+      <section id="screen-battle" class="screen">
+        <div class="battle-wrap" id="battleWrap">
+          <div class="battle-hud-bar">
+            <div class="hud-left-group">
+              <div class="hp-group">
+                <span>HULL</span>
+                <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+                <span id="hpText">110/110</span>
+              </div>
+              <div class="ult-group">
+                <span>SERAPH WINGS [RMB]</span>
+                <div class="ult-track"><div class="ult-fill" id="ultFill"></div></div>
+                <span id="ultText">40%</span>
+              </div>
+            </div>
+
+            <div class="hud-center-group">
+              <span class="phase-badge" id="phaseText">VANGUARD ASSAULT</span>
+              <span class="buff-badge" id="buffText">POD: NONE</span>
+            </div>
+
+            <div class="hud-right-group">
+              <span id="diffText">TEMPO: 1.38x</span>
+              <button class="btn small" id="pauseBattleBtn">PAUSE [ESC]</button>
+              <button class="btn small primary" id="startBattleBtn">DEPLOY SORTIE</button>
+            </div>
+          </div>
+
+          <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+          <div class="battle-hint">
+            MOVE TO CLEAVE · [LMB] VALKYRIE HOMING SALVO · [RMB] SERAPH WINGS · [ESC] PAUSE
+          </div>
+
+          <!-- ESC Pause Overlay -->
+          <div class="pause-overlay" id="pauseOverlay">
+            <div class="tactical-box pause-card">
+              <div class="box-header">SORTIE PAUSED</div>
+              <div class="box-sub">POINTER UNLOCKED · SYSTEMS ON STANDBY</div>
+              <div class="pause-actions">
+                <button class="btn primary" id="resumeBattleBtn">RESUME SORTIE</button>
+                <button class="btn" id="abortBattleBtn">ABORT TO HANGAR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS -->
+      <section id="screen-settings" class="screen">
+        <div class="tactical-box settings-panel">
+          <div class="box-header">COMBAT TELEMETRY & AUDIO</div>
+          <div class="box-sub">DROP GUNDAM OST MP3s INTO /audio/ (hangar, scout, swarm, boss, cruise, ultimate)</div>
+          <div class="setting-row">
+            <div><div class="s-title">REDUCED MOTION</div><div class="s-desc">Disable hit-stop and camera recoil</div></div>
+            <button class="toggle" id="toggleMotion" aria-label="Toggle Reduced Motion"></button>
+          </div>
+          <div class="setting-row">
+            <div><div class="s-title">CRT SCANLINE OVERLAY</div><div class="s-desc">Render subtle tactical scanlines</div></div>
+            <button class="toggle on" id="toggleScanlines" aria-label="Toggle Scanlines"></button>
+          </div>
+          <div class="setting-row">
+            <div><div class="s-title">ADAPTIVE OST & SFX</div><div class="s-desc">Gundam BGM + heavy blade sub-bass</div></div>
+            <button class="toggle on" id="toggleSound" aria-label="Toggle Sound"></button>
+          </div>
+          <div class="setting-row">
+            <div><div class="s-title">MASTER VOLUME</div><div class="s-desc">Output gain level</div></div>
+            <input type="range" id="volumeSlider" min="0" max="100" value="60" />
+          </div>
+          <div class="setting-row" style="border-bottom:none;">
+            <div><div class="s-title" style="color:var(--danger)">PURGE SAVE DATA</div><div class="s-desc">Reset credits, alloy, and unlocked frames</div></div>
+            <button class="btn danger small" id="resetSaveBtn">RESET</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="resultModal">
+      <div class="modal-card">
+        <div class="box-header">SORTIE DEBRIEF</div>
+        <div class="reward-banner" id="resultReward">+0 ALLOY · +0 CREDITS</div>
+        <div class="stat-summary" id="resultStats"></div>
+        <button class="btn primary" id="resultCloseBtn">RETURN TO HANGAR</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="draftModal">
+      <div class="modal-card draft-card">
+        <div class="box-header">CYCLE UPGRADE // SELECT 1</div>
+        <div class="box-sub">CHOOSE A PERMANENT SORTIE MODIFIER</div>
+        <div id="draftChoices"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
