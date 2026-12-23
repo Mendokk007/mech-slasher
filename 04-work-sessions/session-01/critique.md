@@ -1,0 +1,6 @@
+# Human Critiques — session-01
+| Timestamp | What the AI proposed | Human verdict | Reason | Rule to encode (Target `context.md` + rule) |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-24 | Keep `834aabae` commit ref in `01-identity-and-rules/context.md:7` from the handoff | Reject / Correct | Actual Git HEAD is `ad9e33c` ("Add README with Play link, controls, and features"); handoff ref is stale | `01-identity-and-rules/context.md`: Project Identity cites actual HEAD `ad9e33c`, not `834aabae` |
+| 2026-12-24 | Leave `docs/combat/context.md:9` sequential `(cycleCount - 1) % BOSS_ARCHETYPES.length` boss rotation | Reject / Revise | `docs/sessions/log.md:18` and `js/combat/bossController.js` use random non-repeating selection excluding `sim.lastBossVariant` | `docs/combat/context.md`: Bosses use uniform random selection excluding `sim.lastBossVariant`; never back-to-back repeats |
+| 2026-12-24 (playtest audit) | Leave `docs/combat/context.md:6` overheat threshold at `0.25H` | Revise | Stale vs frozen `TUNING.OVERHEAT_ZONE_Y_RATIO = 0.31` in `js/config.js` and `01-identity-and-rules/context.md` Quality Bar | `docs/combat/context.md`: Anti-spawn-camp zone is `sim.mechY <= 0.31H` with `15` HP per 1s tick and `4.0s` meltdown |

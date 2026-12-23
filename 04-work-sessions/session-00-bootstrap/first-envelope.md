@@ -1,0 +1,21 @@
+## Task Envelope — session-01
+- **Roadmap Item**: Post-v1.0 End-to-End Playtest & `v1.0` Release Lock (handoff §5; roadmap Phases 1–5 COMPLETE, commit `834aabae`)
+- **Goal**: Execute a full manual/browser-driven Cycle 1 → Cycle 3+ playtest of MECH SLASHER, log verified findings under Folder Method closure, and prepare the `v1.0` release for explicit human approval.
+- **Target Folders** (point, never inline rules):
+  - Read first: `04-work-sessions/STATE.md` -> `docs/core/context.md` -> `docs/combat/context.md` -> `docs/render-audio/context.md` -> `docs/ui-meta/context.md`
+  - Then read: `index-map.md` -> `docs/roadmap.md` -> `docs/sessions/log.md` -> `04-work-sessions/questions.md` -> `03-entities-and-state/entity-map.md` (then specific record/CSV if entity state changed)
+- **Output Path**: `04-work-sessions/session-01/playtest-report.md`, `04-work-sessions/session-01/critique.md`, `04-work-sessions/session-01/debrief.md`, `docs/sessions/log.md` (append-only), `05-outputs-and-packets/v1.0-playtest-packet.md`. Game-code fixes require a separate follow-up Envelope declaring exact `js/` paths.
+- **Turn Budget**: 40
+- **Scope Boundary**: DO NOT modify `js/`, `index.html`, `style.css`, `audio/`, `AGENTS.md`, `master-template/`, or `04-work-sessions/session-00-bootstrap/`; DO NOT alter frozen `HIGHWAY_GEOMETRY` or `HUD_LAYOUT`; DO NOT `git add`, `git commit`, `git tag -a v1.0`, or `git push` without explicit human approval.
+- **Closure Required**: YES
+  - Update `04-work-sessions/STATE.md`
+  - Update `docs/<domain>/context.md` only if a new rule was confirmed (record `BECAUSE <human directive / timestamp>`); otherwise log `N/A — no new rules this session`
+  - Append sharpened question to `04-work-sessions/questions.md` (if applicable)
+  - Update `03-entities-and-state/entity-tracker.csv` (if entity state changed)
+  - Run `python scripts/verify-closure.py` and print the exact Session Closure block verbatim (`BECAUSE` or `N/A` never omitted)
+- **Acceptance Criteria**:
+  - [ ] Every handoff §5 playtest item checked with observed result: non-repeating random bosses (`sim.lastBossVariant`), varied volleys + enraged crossfire darts, `12` HP breach damage at `0.965H` outside Ult, Ult light-speed rush & `5.0s` missile overdrive, `0.31H` overheat ticks, `#draftModal` + `ESC`/`#pauseOverlay` edge cases, Hangar `MAX_LEVEL = 10`, Gacha pulls, and two-click save reset.
+  - [ ] `04-work-sessions/session-01/critique.md` logs every human rejection with a `Rule to encode` row, and every such row is encoded into its target `context.md` before closure (`<= 80` lines; `>= 70` triggers Gate 3 — flag to Orchestrator).
+  - [ ] `docs/sessions/log.md` appended with a concise playtest entry; `node --check` status reported for any `.js` touched under an authorized follow-up.
+  - [ ] `python scripts/verify-closure.py` returns `GATE 2 CHECK PASSED.` with no `FAIL` (any `REVIEW`/`WARN` explained).
+- **Stop Condition**: If a reproducible gameplay bug or tuning mismatch is found, stop and report it with reproduction steps instead of editing game code; if `git tag -a v1.0` / `git push origin v1.0` is desired, stop and wait for explicit human approval.
